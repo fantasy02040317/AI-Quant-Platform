@@ -1,0 +1,177 @@
+{
+  "cash": 11474.72,
+  "positions": {
+    "AVGO": {
+      "qty": 24,
+      "avg_price": 481.57,
+      "last_price": 365.26
+    },
+    "MSFT": {
+      "qty": 28,
+      "avg_price": 427.34,
+      "last_price": 371.94
+    },
+    "RKLB": {
+      "qty": 104,
+      "avg_price": 114.7,
+      "last_price": 84.57
+    },
+    "GOOGL": {
+      "qty": 33,
+      "avg_price": 358.99,
+      "last_price": 338.02
+    },
+    "SNOW": {
+      "qty": 49,
+      "avg_price": 241.28,
+      "last_price": 248.44
+    },
+    "NBIS": {
+      "qty": 11,
+      "avg_price": 227.81,
+      "last_price": 239.04
+    },
+    "ANET": {
+      "qty": 1,
+      "avg_price": 154.27,
+      "last_price": 157.71
+    },
+    "QQQ": {
+      "qty": 6,
+      "avg_price": 705.06,
+      "last_price": 704.94
+    },
+    "EQIX": {
+      "qty": 9,
+      "avg_price": 1080.95,
+      "last_price": 1091.09
+    },
+    "VRT": {
+      "qty": 3,
+      "avg_price": 300.51,
+      "last_price": 305.14
+    },
+    "MRVL": {
+      "qty": 29,
+      "avg_price": 280.71,
+      "last_price": 265.84
+    },
+    "ARM": {
+      "qty": 3,
+      "avg_price": 342.23,
+      "last_price": 334.54
+    },
+    "DDOG": {
+      "qty": 1,
+      "avg_price": 234.24,
+      "last_price": 239.66
+    }
+  },
+  "quote_meta": {
+    "AVGO": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T20:12:57.144711562Z",
+      "tiingo_close": 365.02,
+      "divergence_pct": 0.06574982192757428,
+      "warning": "",
+      "checked_at": "2026-06-29T08:43:54"
+    },
+    "MRVL": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:58.03533364Z",
+      "tiingo_close": 266.77,
+      "divergence_pct": 0.3486149117217119,
+      "warning": "",
+      "checked_at": "2026-06-29T08:43:57"
+    },
+    "ARM": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:57.237130092Z",
+      "tiingo_close": 334.27,
+      "divergence_pct": 0.08077302779192497,
+      "warning": "",
+      "checked_at": "2026-06-29T08:43:58"
+    },
+    "MSFT": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T20:33:07.205503602Z",
+      "tiingo_close": 372.97,
+      "divergence_pct": 0.2761616215781526,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:03"
+    },
+    "GOOGL": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T20:36:06.310287931Z",
+      "tiingo_close": 337.39,
+      "divergence_pct": 0.18672752600847886,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:05"
+    },
+    "DDOG": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:59.632024256Z",
+      "tiingo_close": 239.77,
+      "divergence_pct": 0.045877299078289635,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:11"
+    },
+    "SNOW": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:59.7586481Z",
+      "tiingo_close": 248.96,
+      "divergence_pct": 0.2088688946015438,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:12"
+    },
+    "ANET": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:55.398091993Z",
+      "tiingo_close": 157.6,
+      "divergence_pct": 0.06979695431472699,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:14"
+    },
+    "VRT": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T20:22:48.309148805Z",
+      "tiingo_close": 303.95,
+      "divergence_pct": 0.3915117618029207,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:15"
+    },
+    "EQIX": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:56.614381075Z",
+      "tiingo_close": 1091.3,
+      "divergence_pct": 0.01924310455420075,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:16"
+    },
+    "RKLB": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T19:59:59.756511373Z",
+      "tiingo_close": 84.54,
+      "divergence_pct": 0.03548616039743546,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:20"
+    },
+    "NBIS": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T20:07:21.614685668Z",
+      "tiingo_close": 240.3,
+      "divergence_pct": 0.524344569288393,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:24"
+    },
+    "QQQ": {
+      "source": "Alpaca latest trade (iex)",
+      "timestamp": "2026-06-26T20:48:56.834721966Z",
+      "tiingo_close": 706.52,
+      "divergence_pct": 0.223631319707851,
+      "warning": "",
+      "checked_at": "2026-06-29T08:44:26"
+    }
+  },
+  "peak_equity": 100000.0
+}
