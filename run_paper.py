@@ -10,7 +10,9 @@ from config.settings import (
     MIN_CASH_RESERVE_PCT, PRINT_QUOTE_DETAILS, APCA_API_KEY_ID, APCA_API_SECRET_KEY,
     APCA_DATA_BASE_URL, ALPACA_DATA_FEED, USE_ALPACA_FOR_LATEST_PRICE,
     USE_ALPACA_FOR_HISTORY, USE_FINNHUB_FOR_HISTORY, HISTORY_CACHE_DIR,
-    HISTORY_YEARS, HISTORY_CACHE_MAX_AGE_HOURS,
+    HISTORY_YEARS, HISTORY_CACHE_MAX_AGE_HOURS, EARNINGS_CALENDAR_PATH,
+    EARNINGS_WARNING_DAYS, EARNINGS_BLOCK_DAYS, TRADE_COOLDOWN_DAYS,
+    ENABLE_TRADE_COOLDOWN,
 )
 from database.db import init_db, get_conn
 from data.finnhub_client import FinnhubClient
@@ -20,13 +22,15 @@ from data.history_provider import HistoryProvider
 from data.quote_manager import QuoteManager
 from factors.indicators import add_indicators
 from strategy.v2_strategy import V2ProStrategy
+from strategy.earnings_guard import EarningsCalendar
 from broker.paper_broker import PaperBroker
 from reports.daily_report import print_report
 from tools.data_freshness import data_age_days, is_data_fresh
 from risk_manager import RiskManager
+from tools.trade_cooldown import cooldown_remaining_days
 
 
-VERSION = "AI Quant Platform V2.4 Pro Cloud - Alpaca History + Finnhub Backup + Cache + No Tiingo"
+VERSION = "AI Quant Platform V2.5 Test - Earnings Guard + Core Review + Pullback Watch + Cooldown"
 
 
 def log_signal(symbol, action, price, reason):
@@ -133,6 +137,7 @@ def main():
     )
     broker = PaperBroker(DB_PATH, state_path=STATE_PATH, starting_cash=STARTING_CASH)
     risk = RiskManager(min_cash_reserve_pct=MIN_CASH_RESERVE_PCT, max_position_pct=MAX_POSITION_PCT)
+    earnings_calendar = EarningsCalendar(EARNINGS_CALENDAR_PATH)
 
     strategy = V2ProStrategy(
         core_holdings=CORE_HOLDINGS,
@@ -142,6 +147,8 @@ def main():
         accumulate_min_score=ACCUMULATE_MIN_SCORE,
         pullback_min=PULLBACK_FROM_HIGH_MIN,
         pullback_max=PULLBACK_FROM_HIGH_MAX,
+        earnings_warning_days=EARNINGS_WARNING_DAYS,
+        earnings_block_days=EARNINGS_BLOCK_DAYS,
     )
 
     prices = {}
@@ -189,7 +196,8 @@ def main():
                     print(f"STALE {symbol}: latest daily={latest_ts} age={age} days. New BUY skipped.")
                     continue
 
-            earnings_days = None
+            earnings = earnings_calendar.status(symbol)
+            earnings_days = earnings.days_until
 
             signal = strategy.evaluate(
                 symbol,
@@ -200,6 +208,17 @@ def main():
                 earnings_days=earnings_days,
                 account_drawdown=account_drawdown,
             )
+
+            if earnings.earnings_date is not None:
+                quote_meta[symbol]["earnings_date"] = earnings.earnings_date.isoformat()
+                quote_meta[symbol]["earnings_days"] = earnings.days_until
+
+            if ENABLE_TRADE_COOLDOWN and signal.action in ["BUY", "ACCUMULATE", "CORE_ACCUMULATE"]:
+                remaining = cooldown_remaining_days(DB_PATH, symbol, TRADE_COOLDOWN_DAYS)
+                if remaining > 0:
+                    signal.action = "HOLD"
+                    signal.position_mult = 0
+                    signal.reason = f"Trade cooldown active: {remaining} day(s) remaining"
 
             if (
                 not is_data_fresh(latest_ts, MAX_DATA_STALENESS_DAYS)
@@ -297,7 +316,7 @@ def main():
     broker.log_equity(final_equity)
     print_report(DB_PATH, broker, prices, rankings=rankings, quote_meta=quote_meta)
     print("-" * 110)
-    print("V2.4 finished. Existing database/paper_state.json is preserved and updated.")
+    print("V2.5 Test finished. Existing database/paper_state.json is preserved and updated.")
     print("Tiingo check: disabled; no Tiingo API requests were made.")
 
 

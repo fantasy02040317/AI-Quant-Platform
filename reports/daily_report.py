@@ -23,6 +23,19 @@ def print_report(db_path, broker, prices, rankings=None, quote_meta=None):
             print(f"  {row['symbol']:<6} score={row['score']:<3} action={row['action']:<16} price=${row['price']:.2f} | {row['reason']}")
         print("-" * 110)
 
+    upcoming = []
+    for symbol, meta in quote_meta.items():
+        days = meta.get("earnings_days")
+        earnings_date = meta.get("earnings_date")
+        if earnings_date is not None and days is not None and -1 <= int(days) <= 14:
+            upcoming.append((int(days), symbol, earnings_date))
+    if upcoming:
+        print("UPCOMING EARNINGS - NEXT 14 DAYS")
+        for days, symbol, earnings_date in sorted(upcoming):
+            label = "today" if days == 0 else f"{days} day(s)"
+            print(f"  {symbol:<6} {earnings_date} ({label})")
+        print("-" * 110)
+
     print("Positions:")
     if not broker.state["positions"]:
         print("  No positions")

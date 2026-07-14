@@ -29,6 +29,7 @@ UNIVERSE = [
     "MSFT", "GOOGL", "AMZN", "META", "PLTR", "CRWD", "DDOG", "SNOW",
     "ANET", "VRT", "EQIX", "DELL", "SMCI",
     "RKLB", "ASTS", "LUNR", "NBIS",
+    "NOK", "GLW",
     "QQQ", "SMH", "SOXX", "SPY"
 ]
 
@@ -58,3 +59,10 @@ QUOTE_DIVERGENCE_WARNING_PCT = float(os.getenv("QUOTE_DIVERGENCE_WARNING_PCT", "
 # V2.2 quote and cash controls
 MIN_CASH_RESERVE_PCT = float(os.getenv("MIN_CASH_RESERVE_PCT", "0.20"))
 PRINT_QUOTE_DETAILS = os.getenv("PRINT_QUOTE_DETAILS", "true").lower() == "true"
+
+# V2.5 test controls
+EARNINGS_CALENDAR_PATH = os.getenv("EARNINGS_CALENDAR_PATH", "config/earnings_calendar.json")
+EARNINGS_WARNING_DAYS = int(os.getenv("EARNINGS_WARNING_DAYS", "7"))
+EARNINGS_BLOCK_DAYS = int(os.getenv("EARNINGS_BLOCK_DAYS", "3"))
+TRADE_COOLDOWN_DAYS = int(os.getenv("TRADE_COOLDOWN_DAYS", "3"))
+ENABLE_TRADE_COOLDOWN = os.getenv("ENABLE_TRADE_COOLDOWN", "true").lower() == "true"

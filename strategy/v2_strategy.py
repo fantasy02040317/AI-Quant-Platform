@@ -1,5 +1,7 @@
 from dataclasses import dataclass
 from strategy.ai_score import score_stock
+from strategy.core_manager import review_core_drawdown
+from strategy.pullback_manager import review_position_drawdown
 
 @dataclass
 class Signal:
@@ -22,8 +24,8 @@ class V2ProStrategy:
         accumulate_min_score=75,
         pullback_min=0.10,
         pullback_max=0.35,
-        earnings_warning_days=5,
-        earnings_block_days=1
+        earnings_warning_days=7,
+        earnings_block_days=3
     ):
         self.core_holdings = set(core_holdings)
         self.stop_loss_pct = stop_loss_pct
@@ -103,10 +105,25 @@ class V2ProStrategy:
                 loss_pct = (entry_price - price) / entry_price
 
                 if is_core and loss_pct >= self.core_stop_loss_pct:
-                    return Signal(symbol, "CORE_REVIEW", price, "Core drawdown over 20%; manual review required", score)
+                    core_review = review_core_drawdown(loss_pct)
+                    pullback = review_position_drawdown(loss_pct, score, is_core=True)
+                    return Signal(
+                        symbol,
+                        "CORE_REVIEW",
+                        price,
+                        f"{core_review.level}: {core_review.message}; {pullback.message}",
+                        score,
+                    )
 
                 if not is_core and price <= entry_price * (1 - self.stop_loss_pct):
-                    return Signal(symbol, "SELL", price, "Hard stop loss using latest quote", score)
+                    pullback = review_position_drawdown(loss_pct, score, is_core=False)
+                    return Signal(
+                        symbol,
+                        "SELL",
+                        price,
+                        f"Hard stop loss using latest quote; {pullback.message}",
+                        score,
+                    )
 
             if earnings_days is not None and earnings_days <= 3:
                 return Signal(symbol, "TAKE_PROFIT", price, f"Earnings risk: {earnings_msg}; trim 30%", score)
